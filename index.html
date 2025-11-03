@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Die Rolling Simulator - Pattern Comparison</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎲 Die Rolling Simulator</h1>
+            <p class="subtitle">Compare how long it takes to roll different patterns</p>
+            <div class="explanation">
+                <p>This simulator compares two patterns:</p>
+                <ul>
+                    <li><strong>"5-6"</strong>: Rolling a 5 followed by a 6 (expected: ~36 rolls)</li>
+                    <li><strong>"6-6"</strong>: Rolling two 6s in a row (expected: ~42 rolls)</li>
+                </ul>
+            </div>
+        </header>
+
+        <main>
+            <!-- Manual Mode Section -->
+            <section class="mode-section manual-section">
+                <h2>Manual Mode</h2>
+                <p>Roll the die step by step and see which pattern appears first!</p>
+                
+                <div class="controls">
+                    <button id="rollBtn" class="btn btn-primary">Roll Die</button>
+                    <button id="resetBtn" class="btn btn-secondary">Reset</button>
+                </div>
+
+                <div class="results-container">
+                    <div class="current-roll">
+                        <h3>Current Roll</h3>
+                        <div id="currentRoll" class="die-display">-</div>
+                    </div>
+
+                    <div class="stats">
+                        <h3>Statistics</h3>
+                        <p>Total Rolls: <span id="totalRolls">0</span></p>
+                        <p>Looking for: <span id="patterns">5-6 and 6-6</span></p>
+                    </div>
+                </div>
+
+                <div class="roll-history">
+                    <h3>Roll History</h3>
+                    <div id="historyDisplay" class="history-content">Start rolling to see history...</div>
+                </div>
+
+                <div id="manualResult" class="result-box hidden"></div>
+            </section>
+
+            <!-- Simulation Mode Section -->
+            <section class="mode-section simulation-section">
+                <h2>Simulation Mode</h2>
+                <p>Run multiple trials to compare average rolls needed for each pattern</p>
+                
+                <div class="controls">
+                    <label for="trialsInput">Number of Trials:</label>
+                    <input type="number" id="trialsInput" value="1000" min="10" max="10000" step="100">
+                    <button id="simulateBtn" class="btn btn-primary">Run Simulation</button>
+                </div>
+
+                <div id="simulationProgress" class="progress-message hidden">
+                    Running simulation...
+                </div>
+
+                <div id="simulationResults" class="simulation-results hidden">
+                    <h3>Simulation Results</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Pattern</th>
+                                <th>Average Rolls</th>
+                                <th>Min Rolls</th>
+                                <th>Max Rolls</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>5-6</strong></td>
+                                <td id="avg56">-</td>
+                                <td id="min56">-</td>
+                                <td id="max56">-</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6-6</strong></td>
+                                <td id="avg66">-</td>
+                                <td id="min66">-</td>
+                                <td id="max66">-</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <div class="comparison">
+                        <p id="comparisonText"></p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
